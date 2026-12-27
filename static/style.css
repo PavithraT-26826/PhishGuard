@@ -1,0 +1,64 @@
+
+body {
+    background-color: #101827;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    margin: 150px auto;
+}
+
+input {
+    padding: 12px;
+    width: 300px;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #00bfa6;
+    border: none;
+    cursor: pointer;
+}
+/* Dashboard styling */
+
+.dashboard-container {
+    width: 80%;
+    margin: 70px auto;
+}
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    background-color: #1e293b;
+    padding: 30px;
+    width: 200px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.dashboard-card h3 {
+    color: #00bfa6;
+}
+
+.dashboard-card p {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+a {
+    color: #00bfa6;
+    text-decoration: none;
+    margin: 10px;
+}
+
+a:hover {
+    text-decoration: underline;
+}

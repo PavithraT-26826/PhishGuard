@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard - Security Dashboard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>PhishGuard</h1>
+        <h2>Security Dashboard</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Scans</h3>
+                <p>{{ total_scans }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Potentially Phishing</h3>
+                <p>{{ phishing_count }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Likely Legitimate</h3>
+                <p>{{ legitimate_count }}</p>
+            </div>
+
+        </div>
+
+        <h2>Scan Analysis</h2>
+
+        <div style="width: 350px; margin: 30px auto;">
+            <canvas id="scanChart"
+                data-phishing="{{ phishing_count }}"
+                data-legitimate="{{ legitimate_count }}">
+            </canvas>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+            const ctx = document.getElementById('scanChart');
+
+            const phishingCount = Number(ctx.dataset.phishing);
+            const legitimateCount = Number(ctx.dataset.legitimate);
+
+            new Chart(ctx, {
+                type: 'doughnut',
+
+                data: {
+                    labels: [
+                        'Potentially Phishing',
+                        'Likely Legitimate'
+                    ],
+
+                    datasets: [{
+                        data: [phishingCount, legitimateCount],
+                        backgroundColor: ['#ff5252', '#00bfa6']
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+
+        <br><br>
+
+        <a href="/">Back to Home</a>
+        <a href="/history">View Scan History</a>
+
+    </div>
+
+</body>
+</html>
+```

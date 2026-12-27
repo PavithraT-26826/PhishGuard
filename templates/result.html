@@ -1,0 +1,53 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard - Scan Result</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>PhishGuard</h1>
+
+        <h2>URL Analysis Result</h2>
+
+        <p><strong>Submitted URL:</strong> {{ url }}</p>
+
+        <h2>{{ result }}</h2>
+
+        <p>{{ message }}</p>
+
+        {% if features %}
+        <h2>Security Feature Analysis</h2>
+
+        <table border="1" cellpadding="10" align="center">
+            <tr>
+                <th>Feature</th>
+                <th>Extracted Value</th>
+            </tr>
+
+            {% for name, value in features.items() %}
+            <tr>
+                <td>{{ name }}</td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        <p>
+            This is an automated model prediction,
+            not a guarantee of website safety.
+        </p>
+
+        <a href="/">Scan Another URL</a>
+        <br><br>
+        <a href="/history">View Scan History</a>
+
+    </div>
+</body>
+</html>
+```
